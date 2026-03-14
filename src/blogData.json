@@ -1,0 +1,107 @@
+[
+  {
+    "Title": "How to Build a React Blog App",
+    "Year": "2024",
+    "Poster": "https://picsum.photos/id/1015/400/300",
+    "Type": "Tutorial",
+    "Link": "https://react.dev/reference/react/use"
+  },
+  {
+    "Title": "Understanding JavaScript Closures",
+    "Year": "2023",
+    "Poster": "https://picsum.photos/id/201/400/300",
+    "Type": "Programming",
+    "Link": "https://mamakalle.blog/understanding-javascript-closures"
+  },
+  {
+    "Title": "The Rise of AI in 2025",
+    "Year": "2025",
+    "Poster": "https://picsum.photos/id/30/400/300",
+    "Type": "Tech News",
+    "Link": "https://mamakalle.blog/the-rise-of-ai-in-2025"
+  },
+  {
+    "Title": "CSS Tips for Modern Websites",
+    "Year": "2024",
+    "Poster": "https://picsum.photos/id/1016/400/300",
+    "Type": "Design",
+    "Link": "https://mamakalle.blog/css-tips-for-modern-websites"
+  },
+  {
+    "Title": "Deploying Apps with Vercel",
+    "Year": "2023",
+    "Poster": "https://picsum.photos/id/160/400/300",
+    "Type": "DevOps",
+    "Link": "https://mamakalle.blog/deploying-apps-with-vercel"
+  },
+  {
+    "Title": "Mastering Tailwind CSS in 2025",
+    "Year": "2025",
+    "Poster": "https://picsum.photos/id/870/400/300",
+    "Type": "Design",
+    "Link": "https://mamakalle.blog/mastering-tailwind-css-in-2025"
+  },
+  {
+    "Title": "TypeScript Fundamentals for React Developers",
+    "Year": "2024",
+    "Poster": "https://picsum.photos/id/1018/400/300",
+    "Type": "Programming",
+    "Link": "https://mamakalle.blog/typescript-fundamentals-for-react"
+  },
+  {
+    "Title": "How to Create a Responsive Navbar",
+    "Year": "2023",
+    "Poster": "https://picsum.photos/id/133/400/300",
+    "Type": "Tutorial",
+    "Link": "https://mamakalle.blog/responsive-navbar"
+  },
+  {
+    "Title": "Next.js 15 New Features",
+    "Year": "2025",
+    "Poster": "https://picsum.photos/id/251/400/300",
+    "Type": "Tech News",
+    "Link": "https://mamakalle.blog/nextjs-15-new-features"
+  },
+  {
+    "Title": "Python Data Analysis with Pandas",
+    "Year": "2024",
+    "Poster": "https://picsum.photos/id/180/400/300",
+    "Type": "Programming",
+    "Link": "https://mamakalle.blog/python-data-analysis-with-pandas"
+  },
+  {
+    "Title": "The Future of Frontend Frameworks",
+    "Year": "2026",
+    "Poster": "https://picsum.photos/id/220/400/300",
+    "Type": "Tech News",
+    "Link": "https://mamakalle.blog/future-of-frontend-frameworks"
+  },
+  {
+    "Title": "Advanced Git Commands You Need",
+    "Year": "2023",
+    "Poster": "https://picsum.photos/id/290/400/300",
+    "Type": "DevOps",
+    "Link": "https://mamakalle.blog/advanced-git-commands"
+  },
+  {
+    "Title": "Building REST APIs with Node.js",
+    "Year": "2024",
+    "Poster": "https://picsum.photos/id/1011/400/300",
+    "Type": "Tutorial",
+    "Link": "https://mamakalle.blog/building-rest-apis-with-nodejs"
+  },
+  {
+    "Title": "Introduction to Machine Learning",
+    "Year": "2025",
+    "Poster": "https://picsum.photos/id/1021/400/300",
+    "Type": "AI",
+    "Link": "https://mamakalle.blog/introduction-to-machine-learning"
+  },
+  {
+    "Title": "Optimizing Website Performance",
+    "Year": "2024",
+    "Poster": "https://picsum.photos/id/1033/400/300",
+    "Type": "Design",
+    "Link": "https://mamakalle.blog/optimizing-website-performance"
+  }
+]
