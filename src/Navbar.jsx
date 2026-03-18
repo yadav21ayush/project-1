@@ -1,16 +1,21 @@
 import React from 'react';
 import './Navbar.css'; 
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-left">
-        <a href="/" className="logo">Mama's Point</a>
+       <Link to="/" className="logo">Mama's Point</Link>
       </div>
       <div className="navbar-center">
-        <ul className="nav-links">
-          <li><a href="/about">About Us</a></li>
-          <li><a href="/contact">Contact</a></li>
+       <ul className="nav-links">
+  
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/upload">Upload Blog</Link></li>
+
+          <li><Link to="/about">About Us</Link></li>
+          <li><Link to="/contact">Contact</Link></li>
         </ul>
       </div>
       <div className="navbar-right">

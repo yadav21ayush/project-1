@@ -229,3 +229,62 @@ h1 {
     margin: 1rem;
   }
 }
+
+.upload-form {
+  width: 71%;
+  margin: 4rem 0 2rem;
+  padding: 2.5rem 1.75rem;
+  border-radius: 3rem;
+  background: #1f2123;
+  -webkit-box-shadow: 5px 5px 7px #1c1d1f, -5px -5px 7px #222527;
+  box-shadow: 5px 5px 7px #1c1d1f, -5px -5px 7px #222527;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.upload-form label {
+  color: #f9d3b4;
+  font-family: var(--font-raleway);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.upload-form input,
+.upload-form select,
+.upload-form textarea {
+  padding: 1rem 1.25rem;
+  font-size: 1.2rem;
+  font-family: var(--font-raleway);
+  background: #262c2f;
+  color: #a1a1a1;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  width: 100%;
+}
+
+.upload-form textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+.upload-button {
+  margin-top: 1rem;
+  padding: 16px 24px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.upload-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
