@@ -1,25 +1,22 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 import { BookmarkIcon, MenuIcon, CloseIcon, PlusIcon, UserIcon } from './components/Icons';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Explore' },
-  { id: 'saved', label: 'Saved' },
-  { id: 'about', label: 'About Us' },
-  { id: 'contact', label: 'Contact' },
+  { path: '/', label: 'Home' },
+  { path: '/upload', label: 'Upload Blog' },
+  { path: '/saved', label: 'Saved' },
+  { path: '/about', label: 'About Us' },
+  { path: '/contact', label: 'Contact' },
 ];
 
-const Navbar = ({
-  activePage,
-  onNavigate,
-  savedCount,
-  totalCount,
-  customCount,
-  onOpenWrite,
-}) => {
+const Navbar = ({ savedCount, totalCount, customCount }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -31,8 +28,7 @@ const Navbar = ({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
-  const handleNavClick = (pageId) => {
-    onNavigate(pageId);
+  const closeMenus = () => {
     setMenuOpen(false);
     setProfileOpen(false);
   };
@@ -41,59 +37,48 @@ const Navbar = ({
     <header className="navbar-wrapper">
       <nav className="navbar" aria-label="Primary Navigation">
         <div className="navbar-left">
-          <a
-            href="#/"
-            className="logo"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('home');
-            }}
-          >
+          <Link to="/" className="logo" onClick={closeMenus}>
             <span className="logo-mark" aria-hidden="true">M</span>
             <span>Mama&apos;s Point</span>
-          </a>
+          </Link>
         </div>
 
         <ul className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`}>
-          {NAV_ITEMS.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#/${item.id === 'home' ? '' : item.id}`}
-                className={`nav-link ${activePage === item.id ? 'nav-link--active' : ''}`}
-                aria-current={activePage === item.id ? 'page' : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(item.id);
-                }}
-              >
-                {item.label}
-                {item.id === 'saved' && savedCount > 0 && (
-                  <span className="nav-pill-count">{savedCount}</span>
-                )}
-              </a>
-            </li>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <li key={item.path}>
+                <Link
+                  to={item.path}
+                  className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={closeMenus}
+                >
+                  {item.label}
+                  {item.path === '/saved' && savedCount > 0 && (
+                    <span className="nav-pill-count">{savedCount}</span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="navbar-right">
-          <button
-            type="button"
-            className="write-btn"
-            onClick={() => {
-              setMenuOpen(false);
-              onOpenWrite();
-            }}
-          >
+          <Link to="/upload" className="write-btn" onClick={closeMenus}>
             <PlusIcon size={16} />
             <span>Write Post</span>
-          </button>
+          </Link>
 
           <button
             type="button"
-            className={`icon-btn ${activePage === 'saved' ? 'icon-btn--active' : ''}`}
+            className={`icon-btn ${location.pathname === '/saved' ? 'icon-btn--active' : ''}`}
             aria-label={`Saved blogs (${savedCount})`}
             title="Saved blogs"
-            onClick={() => handleNavClick('saved')}
+            onClick={() => {
+              closeMenus();
+              navigate('/saved');
+            }}
           >
             <BookmarkIcon filled={savedCount > 0} size={19} />
             {savedCount > 0 && <span className="badge-count">{savedCount}</span>}
@@ -125,13 +110,16 @@ const Navbar = ({
                   </div>
                   <div>
                     <strong>{customCount}</strong>
-                    <span>Published</span>
+                    <span>Uploaded</span>
                   </div>
                 </div>
                 <button
                   type="button"
                   className="popover-action"
-                  onClick={() => handleNavClick('saved')}
+                  onClick={() => {
+                    closeMenus();
+                    navigate('/saved');
+                  }}
                 >
                   Open Reading List
                 </button>

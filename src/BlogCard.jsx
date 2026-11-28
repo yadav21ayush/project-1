@@ -26,7 +26,7 @@ const BlogCard = ({ blog, isSaved, onToggleSave, onOpen }) => {
       <div className="blog-card-top">
         <div className="blog-card-badges">
           <span className="blog-year">{blog.Year}</span>
-          {blog.isCustom && <span className="blog-custom-badge">Your Post</span>}
+          {blog.isCustom && <span className="blog-custom-badge">Uploaded</span>}
         </div>
         <button
           type="button"
@@ -70,7 +70,7 @@ const BlogCard = ({ blog, isSaved, onToggleSave, onOpen }) => {
         {blog.Summary && <p className="blog-summary">{blog.Summary}</p>}
         <div className="blog-card-footer">
           <span className="blog-author">By {blog.Author || "Mama's Point"}</span>
-          <span className="blog-read-cta">Read article &rarr;</span>
+          <span className="blog-read-cta">Read More &rarr;</span>
         </div>
       </div>
     </article>
