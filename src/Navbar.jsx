@@ -1,34 +1,145 @@
-import React from 'react';
-import './Navbar.css'; 
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import './Navbar.css';
+import { BookmarkIcon, MenuIcon, CloseIcon, PlusIcon, UserIcon } from './components/Icons';
 
-const Navbar = () => {
+const NAV_ITEMS = [
+  { path: '/', label: 'Home' },
+  { path: '/upload', label: 'Upload Blog' },
+  { path: '/saved', label: 'Saved' },
+  { path: '/about', label: 'About Us' },
+  { path: '/contact', label: 'Contact' },
+];
+
+const Navbar = ({ savedCount, totalCount, customCount }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
+
+  const closeMenus = () => {
+    setMenuOpen(false);
+    setProfileOpen(false);
+  };
+
   return (
-    <nav className="navbar">
-      <div className="navbar-left">
-       <Link to="/" className="logo">Mama's Point</Link>
-      </div>
-      <div className="navbar-center">
-       <ul className="nav-links">
-  
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/upload">Upload Blog</Link></li>
+    <header className="navbar-wrapper">
+      <nav className="navbar" aria-label="Primary Navigation">
+        <div className="navbar-left">
+          <Link to="/" className="logo" onClick={closeMenus}>
+            <span className="logo-mark" aria-hidden="true">M</span>
+            <span>Mama&apos;s Point</span>
+          </Link>
+        </div>
 
-          <li><Link to="/about">About Us</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
+        <ul className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`}>
+          {NAV_ITEMS.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <li key={item.path}>
+                <Link
+                  to={item.path}
+                  className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={closeMenus}
+                >
+                  {item.label}
+                  {item.path === '/saved' && savedCount > 0 && (
+                    <span className="nav-pill-count">{savedCount}</span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
-      </div>
-      <div className="navbar-right">
-        <a href="/cart" className="cart-icon" aria-label="blogging profile">
-          <i className="fas fa-blog"></i>
-          <span className="cart-count">U</span>
-        </a>
-        <a href="/account" className="user-icon" aria-label="User Account">
-          <i className="fas fa-user"></i>
-        </a>
-      </div>
-    </nav>
+
+        <div className="navbar-right">
+          <Link to="/upload" className="write-btn" onClick={closeMenus}>
+            <PlusIcon size={16} />
+            <span>Write Post</span>
+          </Link>
+
+          <button
+            type="button"
+            className={`icon-btn ${location.pathname === '/saved' ? 'icon-btn--active' : ''}`}
+            aria-label={`Saved blogs (${savedCount})`}
+            title="Saved blogs"
+            onClick={() => {
+              closeMenus();
+              navigate('/saved');
+            }}
+          >
+            <BookmarkIcon filled={savedCount > 0} size={19} />
+            {savedCount > 0 && <span className="badge-count">{savedCount}</span>}
+          </button>
+
+          <div className="profile-menu" ref={profileRef}>
+            <button
+              type="button"
+              className={`icon-btn ${profileOpen ? 'icon-btn--active' : ''}`}
+              aria-label="Reader summary"
+              aria-expanded={profileOpen}
+              title="Reader stats"
+              onClick={() => setProfileOpen((prev) => !prev)}
+            >
+              <UserIcon size={19} />
+            </button>
+
+            {profileOpen && (
+              <div className="profile-popover" role="region" aria-label="Reading stats">
+                <p className="popover-title">Reader Workspace</p>
+                <div className="popover-stats">
+                  <div>
+                    <strong>{totalCount}</strong>
+                    <span>Articles</span>
+                  </div>
+                  <div>
+                    <strong>{savedCount}</strong>
+                    <span>Saved</span>
+                  </div>
+                  <div>
+                    <strong>{customCount}</strong>
+                    <span>Uploaded</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="popover-action"
+                  onClick={() => {
+                    closeMenus();
+                    navigate('/saved');
+                  }}
+                >
+                  Open Reading List
+                </button>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="icon-btn mobile-menu-btn"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+          </button>
+        </div>
+      </nav>
+    </header>
   );
 };
 
-export default Navbar;   
+export default Navbar;

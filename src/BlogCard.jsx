@@ -1,50 +1,80 @@
-import React from 'react';
+import { useState } from 'react';
+import { BookmarkIcon, ClockIcon } from './components/Icons';
+import { FALLBACK_POSTER } from './utils/storage';
 
-const BlogCard = ({ blog }) => {
-    const handleClick = () => {
-        window.open(blog.Link, '_blank', 'noopener,noreferrer');
-    };
+const BlogCard = ({ blog, isSaved, onToggleSave, onOpen }) => {
+  const initialPoster =
+    blog.Poster && blog.Poster !== 'N/A' ? blog.Poster : FALLBACK_POSTER;
+  const [imgSrc, setImgSrc] = useState(initialPoster);
 
-    return (
-        <div className="Blog "
-        onClick={handleClick}
-            style={{ cursor: 'pointer' }}
-            >
-            <div>
-                <p>{blog.Year}</p>
-            </div>
+  const handleCardKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onOpen(blog);
+    }
+  };
 
-            <div>
-                <img 
-                    src={blog.Poster !== 'N/A' ? blog.Poster : 'https://via.placeholder.com/400'} alt={blog.Title} 
-                />
-            </div>
-
-            <div>
-                <span>{blog.Type}</span>
-                <h3> {blog.Title}</h3>
-                <button 
-                    onClick={(e) => {
-                        e.stopPropagation(); 
-                        handleClick();
-                    }}
-                    style={{
-                        marginTop: '12px',
-                        padding: '10px 18px',
-                        backgroundColor: '#76498e',
-                        color: 'white',
-                        border: 'none',
-                        borderRadius: '6px',
-                        fontSize: '14px',
-                        cursor: 'pointer',
-                        width: '100%'
-                    }}
-                >
-                    Read More →
-                </button>
-            </div>
+  return (
+    <article
+      className="blog-card"
+      role="button"
+      tabIndex={0}
+      aria-label={`Read ${blog.Title}`}
+      onClick={() => onOpen(blog)}
+      onKeyDown={handleCardKeyDown}
+    >
+      <div className="blog-card-top">
+        <div className="blog-card-badges">
+          <span className="blog-year">{blog.Year}</span>
+          {blog.isCustom && <span className="blog-custom-badge">Uploaded</span>}
         </div>
-    );
+        <button
+          type="button"
+          className={`bookmark-btn ${isSaved ? 'bookmark-btn--saved' : ''}`}
+          aria-label={isSaved ? `Remove ${blog.Title} from saved` : `Save ${blog.Title}`}
+          aria-pressed={isSaved}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleSave(blog.id);
+          }}
+        >
+          <BookmarkIcon filled={isSaved} size={17} />
+        </button>
+      </div>
+
+      <div className="blog-card-media">
+        <img
+          src={imgSrc}
+          alt={blog.Title}
+          loading="lazy"
+          onError={() => {
+            if (imgSrc !== FALLBACK_POSTER) {
+              setImgSrc(FALLBACK_POSTER);
+            }
+          }}
+        />
+        <div className="blog-card-scrim" aria-hidden="true" />
+      </div>
+
+      <div className="blog-card-body">
+        <div className="blog-card-meta">
+          <span className="blog-type">{blog.Type}</span>
+          {blog.ReadTime && (
+            <span className="blog-readtime">
+              <ClockIcon size={13} />
+              {blog.ReadTime}
+            </span>
+          )}
+        </div>
+        <h3>{blog.Title}</h3>
+        {blog.Summary && <p className="blog-summary">{blog.Summary}</p>}
+        <div className="blog-card-footer">
+          <span className="blog-author">By {blog.Author || "Mama's Point"}</span>
+          <span className="blog-read-cta">Read More &rarr;</span>
+        </div>
+      </div>
+    </article>
+  );
 };
 
 export default BlogCard;

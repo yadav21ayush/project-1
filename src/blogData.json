@@ -1,107 +1,242 @@
 [
   {
+    "id": "react-blog-app-2024",
     "Title": "How to Build a React Blog App",
     "Year": "2024",
     "Poster": "https://picsum.photos/id/1015/400/300",
     "Type": "Tutorial",
-    "Link": "https://react.dev/reference/react/use"
+    "Author": "Ayush Sharma",
+    "ReadTime": "6 min read",
+    "Link": "https://react.dev/reference/react/use",
+    "Summary": "Step-by-step guide to structuring components, managing client-side state, and designing clean card layouts in modern React.",
+    "Content": [
+      "Building a blog application is one of the best ways to practice component architecture in React. You start with a clean data model, break the UI into focused pieces like a navigation bar, search filter, and article cards, and keep state close to where it is needed.",
+      "Using Vite gives you instant hot module replacement and a zero-config build pipeline. Keep your presentational components lightweight by passing formatted props down and lifting shared filter or bookmark state into a parent container.",
+      "Once the core browsing experience works smoothly, layer in quality-of-life improvements: instant search filtering, category pills, keyboard-accessible modals, and localStorage persistence for saved posts."
+    ]
   },
   {
+    "id": "js-closures-2023",
     "Title": "Understanding JavaScript Closures",
     "Year": "2023",
     "Poster": "https://picsum.photos/id/201/400/300",
     "Type": "Programming",
-    "Link": "https://mamakalle.blog/understanding-javascript-closures"
+    "Author": "Neha Verma",
+    "ReadTime": "5 min read",
+    "Link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
+    "Summary": "Demystifying lexical scope, private state, and real-world patterns where closures power hooks, factories, and event handlers.",
+    "Content": [
+      "A closure is formed whenever a function remembers and continues to access variables from its outer lexical scope, even after the outer function has finished executing.",
+      "In everyday React and JavaScript code, closures show up everywhere—from click handlers referencing component state to utility functions like debounce, throttle, and memoization wrappers.",
+      "Understanding closures also helps you avoid classic pitfalls such as stale state inside async callbacks or timers, making it much easier to reason about React hooks."
+    ]
   },
   {
+    "id": "rise-of-ai-2025",
     "Title": "The Rise of AI in 2025",
     "Year": "2025",
     "Poster": "https://picsum.photos/id/30/400/300",
     "Type": "Tech News",
-    "Link": "https://mamakalle.blog/the-rise-of-ai-in-2025"
+    "Author": "Rohan Mehta",
+    "ReadTime": "4 min read",
+    "Link": "https://mamakalle.blog/the-rise-of-ai-in-2025",
+    "Summary": "How multimodal assistants, local inference, and agentic workflows reshaped everyday software engineering.",
+    "Content": [
+      "Software teams have moved past simple autocomplete into workflows where AI assistants inspect repositories, run test suites, and iterate on concrete implementation plans alongside engineers.",
+      "At the same time, smaller quantized models running directly on laptops have made offline code search, summarization, and privacy-preserving tools practical for daily use.",
+      "The biggest differentiator is no longer raw text generation—it is reliable tool integration, clear human review loops, and strong automated verification."
+    ]
   },
   {
+    "id": "css-tips-modern-2024",
     "Title": "CSS Tips for Modern Websites",
     "Year": "2024",
     "Poster": "https://picsum.photos/id/1016/400/300",
     "Type": "Design",
-    "Link": "https://mamakalle.blog/css-tips-for-modern-websites"
+    "Author": "Priya Nair",
+    "ReadTime": "5 min read",
+    "Link": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "Summary": "Practical layout techniques using CSS Grid, custom properties, object-fit, and fluid spacing for crisp responsive interfaces.",
+    "Content": [
+      "Modern CSS eliminates most of the brittle hacks developers used to write. With CSS Grid's auto-fit and minmax, responsive card grids adapt across phone, tablet, and desktop screens in a couple of lines.",
+      "Always pair card thumbnails with object-fit: cover and an explicit aspect ratio so images never warp or cause layout shifts while loading.",
+      "Finally, define color tokens and font scales as CSS custom properties at :root so your theme stays consistent across navigation bars, cards, and modals."
+    ]
   },
   {
+    "id": "deploying-vercel-2023",
     "Title": "Deploying Apps with Vercel",
     "Year": "2023",
     "Poster": "https://picsum.photos/id/160/400/300",
     "Type": "DevOps",
-    "Link": "https://mamakalle.blog/deploying-apps-with-vercel"
+    "Author": "Karan Gill",
+    "ReadTime": "4 min read",
+    "Link": "https://vercel.com/docs",
+    "Summary": "From git push to global edge previews: configuring Vite builds, environment variables, and clean routing rewrites.",
+    "Content": [
+      "Static frontends built with Vite compile down to a compact dist folder that deploys in seconds. Connecting your Git repository unlocks automatic preview URLs for every pull request.",
+      "Before shipping, verify your production bundle locally with vite build and vite preview so asset paths, favicons, and environment variables behave identically to production.",
+      "If you add client-side routes, remember to configure fallback rewrites or hash routing so refreshing a nested URL never triggers a 404."
+    ]
   },
   {
+    "id": "mastering-tailwind-2025",
     "Title": "Mastering Tailwind CSS in 2025",
     "Year": "2025",
     "Poster": "https://picsum.photos/id/870/400/300",
     "Type": "Design",
-    "Link": "https://mamakalle.blog/mastering-tailwind-css-in-2025"
+    "Author": "Priya Nair",
+    "ReadTime": "6 min read",
+    "Link": "https://tailwindcss.com/docs",
+    "Summary": "Structuring design tokens, container queries, and clean utility composition without cluttered JSX.",
+    "Content": [
+      "Utility-first CSS shines when paired with clear visual constraints: a deliberate spacing scale, predictable surface colors, and strong typographic hierarchy.",
+      "Rather than repeating long class strings across every card, extract small reusable React components or semantic CSS tokens so design updates happen in one place.",
+      "With native CSS nesting and container queries maturing, both vanilla CSS and Tailwind workflows are cleaner and faster than ever."
+    ]
   },
   {
+    "id": "typescript-react-2024",
     "Title": "TypeScript Fundamentals for React Developers",
     "Year": "2024",
     "Poster": "https://picsum.photos/id/1018/400/300",
     "Type": "Programming",
-    "Link": "https://mamakalle.blog/typescript-fundamentals-for-react"
+    "Author": "Neha Verma",
+    "ReadTime": "7 min read",
+    "Link": "https://react.dev/learn/typescript",
+    "Summary": "Typing component props, event handlers, and state hooks cleanly without fighting the compiler.",
+    "Content": [
+      "TypeScript catches prop mismatches, undefined fields, and typos right inside your editor before a browser tab ever refreshes.",
+      "Start simple: type your domain models (like BlogPost) once, use React.ComponentProps for extending native HTML elements, and let TypeScript infer hook types whenever possible.",
+      "Over time, discriminated unions for async states (loading, error, success) eliminate whole categories of impossible UI bugs."
+    ]
   },
   {
+    "id": "responsive-navbar-2023",
     "Title": "How to Create a Responsive Navbar",
     "Year": "2023",
     "Poster": "https://picsum.photos/id/133/400/300",
     "Type": "Tutorial",
-    "Link": "https://mamakalle.blog/responsive-navbar"
+    "Author": "Ayush Sharma",
+    "ReadTime": "5 min read",
+    "Link": "https://mamakalle.blog/responsive-navbar",
+    "Summary": "Designing a sticky, accessible navigation bar that scales gracefully from wide monitors down to mobile screens.",
+    "Content": [
+      "A great navbar keeps primary destinations reachable without crowding small viewports. Use Flexbox for desktop alignment and reveal a clean toggle drawer below mobile breakpoints.",
+      "Never rely solely on icon fonts that might fail to load—inline SVGs with descriptive aria-label attributes guarantee crisp rendering and screen-reader clarity.",
+      "Highlight the currently active route or section so visitors always know where they are in the app."
+    ]
   },
   {
+    "id": "nextjs-15-features-2025",
     "Title": "Next.js 15 New Features",
     "Year": "2025",
     "Poster": "https://picsum.photos/id/251/400/300",
     "Type": "Tech News",
-    "Link": "https://mamakalle.blog/nextjs-15-new-features"
+    "Author": "Rohan Mehta",
+    "ReadTime": "5 min read",
+    "Link": "https://nextjs.org/blog",
+    "Summary": "Highlights covering React 19 support, improved caching defaults, Turbopack speedups, and enhanced form actions.",
+    "Content": [
+      "Next.js 15 aligns closely with React 19, bringing smoother form handling, async request APIs, and faster local development startup with Turbopack.",
+      "Explicit caching semantics make it easier to reason about static vs. dynamic routes without unexpected stale responses during development.",
+      "For smaller client-focused directories and prototypes, single-page Vite setups remain unbeatable in simplicity—while Next.js shines when server rendering and SEO are top priorities."
+    ]
   },
   {
+    "id": "python-pandas-2024",
     "Title": "Python Data Analysis with Pandas",
     "Year": "2024",
     "Poster": "https://picsum.photos/id/180/400/300",
     "Type": "Programming",
-    "Link": "https://mamakalle.blog/python-data-analysis-with-pandas"
+    "Author": "Siddharth Rao",
+    "ReadTime": "6 min read",
+    "Link": "https://pandas.pydata.org/docs/",
+    "Summary": "Essential DataFrame operations for cleaning, grouping, and summarizing real-world datasets quickly.",
+    "Content": [
+      "Pandas turns messy CSV and JSON exports into structured tables you can inspect, filter, and aggregate in just a few readable expressions.",
+      "Learn vectorized column transforms, groupby aggregations, and missing-value strategies early—they replace slow Python loops and keep analysis notebooks clean.",
+      "Once your data is shaped, exporting summary JSON makes it effortless to power interactive frontend dashboards and blog directories."
+    ]
   },
   {
+    "id": "future-frontend-2026",
     "Title": "The Future of Frontend Frameworks",
     "Year": "2026",
     "Poster": "https://picsum.photos/id/220/400/300",
     "Type": "Tech News",
-    "Link": "https://mamakalle.blog/future-of-frontend-frameworks"
+    "Author": "Rohan Mehta",
+    "ReadTime": "5 min read",
+    "Link": "https://mamakalle.blog/future-of-frontend-frameworks",
+    "Summary": "Fine-grained reactivity, compiler-first optimizations, and zero-runtime CSS are shaping the next wave of web UI.",
+    "Content": [
+      "Frontend frameworks are converging around compiler optimizations that minimize manual memoization while shipping less JavaScript to the browser.",
+      "At the same time, native browser standards—View Transitions, popover APIs, and CSS anchor positioning—handle interactions that once required heavy third-party libraries.",
+      "The winning stack prioritizes fast initial loads, accessible HTML semantics, and calm, distraction-free user interfaces."
+    ]
   },
   {
+    "id": "advanced-git-2023",
     "Title": "Advanced Git Commands You Need",
     "Year": "2023",
     "Poster": "https://picsum.photos/id/290/400/300",
     "Type": "DevOps",
-    "Link": "https://mamakalle.blog/advanced-git-commands"
+    "Author": "Karan Gill",
+    "ReadTime": "6 min read",
+    "Link": "https://git-scm.com/docs",
+    "Summary": "Level up your daily workflow with interactive rebase, git bisect, worktrees, and reflog recovery.",
+    "Content": [
+      "Beyond add, commit, and push, a handful of Git commands save hours when debugging regressions or juggling multiple branches.",
+      "git bisect performs a binary search through commit history to pinpoint the exact change that introduced a bug, while git worktree lets you check out another branch in a separate folder without stashing.",
+      "And whenever a rebase goes sideways, git reflog keeps a local safety net of recent HEAD states so nothing committed is truly lost."
+    ]
   },
   {
+    "id": "rest-apis-nodejs-2024",
     "Title": "Building REST APIs with Node.js",
     "Year": "2024",
     "Poster": "https://picsum.photos/id/1011/400/300",
     "Type": "Tutorial",
-    "Link": "https://mamakalle.blog/building-rest-apis-with-nodejs"
+    "Author": "Ayush Sharma",
+    "ReadTime": "7 min read",
+    "Link": "https://nodejs.org/en/learn",
+    "Summary": "Structuring clean routes, input validation, error middleware, and predictable JSON responses in Node.js.",
+    "Content": [
+      "A dependable REST API starts with consistent resource naming, clear HTTP status codes, and strict request validation at the boundary.",
+      "Separate route handlers from business logic and data access so endpoints stay easy to test and evolve as your frontend grows.",
+      "Adding pagination, search query parameters, and centralized error handling ensures clients receive helpful, predictable responses every time."
+    ]
   },
   {
+    "id": "intro-ml-2025",
     "Title": "Introduction to Machine Learning",
     "Year": "2025",
     "Poster": "https://picsum.photos/id/1021/400/300",
     "Type": "AI",
-    "Link": "https://mamakalle.blog/introduction-to-machine-learning"
+    "Author": "Siddharth Rao",
+    "ReadTime": "8 min read",
+    "Link": "https://mamakalle.blog/introduction-to-machine-learning",
+    "Summary": "Core concepts behind supervised learning, train/test splits, evaluation metrics, and avoiding overfitting.",
+    "Content": [
+      "Machine learning flips traditional programming on its head: instead of writing explicit rules, you provide examples and let an algorithm learn patterns from data.",
+      "The golden rule for beginners is disciplined evaluation—always hold out an unseen test set and track metrics that match your real goal, not just raw accuracy.",
+      "Starting with simple baselines like linear or tree-based models gives you intuition before reaching for deep neural networks."
+    ]
   },
   {
+    "id": "web-performance-2024",
     "Title": "Optimizing Website Performance",
     "Year": "2024",
     "Poster": "https://picsum.photos/id/1033/400/300",
     "Type": "Design",
-    "Link": "https://mamakalle.blog/optimizing-website-performance"
+    "Author": "Priya Nair",
+    "ReadTime": "6 min read",
+    "Link": "https://web.dev/explore/fast",
+    "Summary": "Practical techniques for faster Core Web Vitals: lazy image loading, lean bundles, and smooth animations.",
+    "Content": [
+      "Perceived speed starts with shipping only the JavaScript and CSS your page actually needs, keeping font weights minimal, and lazy-loading offscreen images.",
+      "Reserve explicit dimensions for media containers so images never push text down the screen as they finish downloading.",
+      "Finally, animate GPU-friendly properties like transform and opacity for silky-smooth card hover transitions across desktop and mobile devices."
+    ]
   }
 ]
